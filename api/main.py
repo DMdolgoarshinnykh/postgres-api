@@ -65,7 +65,7 @@ async def get_organization_by_name(organization_name: str, session: Session = De
 
 
 @app.get("/buildings/near", description="здания в радиусе")
-def buildings_near(lon: float, lat: float, radius_m: int = 1000, session: Session = Depends(get_session), api_key: str = Security(get_api_key),):
+async def buildings_near(lon: float, lat: float, radius_m: int = 1000, session: Session = Depends(get_session), api_key: str = Security(get_api_key),):
     point = func.ST_GeogFromText(f"SRID=4326;POINT({lon} {lat})")
     result = (
         session.query(
